@@ -181,3 +181,26 @@ class Document(Record):
             raise ValueError(
                 f"Primary source metadata mismatch in {self.doc_id}"
             )
+
+class ExtractedSection(Record):
+    doc_id: Text
+    crop: Text
+    crop_fa: Text
+    topic: Text
+    topic_fa: Text
+    title: Text
+    text: Text
+    text_sha256: Digest
+
+    keywords: list[Text] = Field(min_length=1)
+
+    sources: list[Source] = Field(min_length=1)
+
+    related_doc_ids: list[Text] = Field(
+        min_length=2,
+        max_length=2
+    )
+
+    cultivar: Text | None = None
+    cultivar_fa: Text | None = None
+    evidence_scope: Text | None = None    
