@@ -6,4 +6,5 @@ __pycache__/
 .pytest_cache/
 
 data/raw/
-data/processed/
+data/processed/*
+!data/processed/*_documents_v2.jsonl
